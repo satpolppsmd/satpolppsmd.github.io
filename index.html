@@ -238,7 +238,7 @@ $('formCek').addEventListener('submit', function(e){
       '<dl><dt>Tanggal masuk</dt><dd>'+esc(tgl(r.masuk))+'</dd><dt>Kategori</dt><dd>'+esc(r.kategori||'–')+'</dd>'+
       '<dt>Lokasi</dt><dd>'+esc([r.desa?'Desa/Kel. '+r.desa:'', r.kecamatan?'Kec. '+r.kecamatan:''].filter(String).join(', ')||'–')+'</dd>'+
       '<dt>Pembaruan terakhir</dt><dd>'+esc(tgl(r.diperbarui))+'</dd>'+(r.alasan?'<dt>Alasan</dt><dd>'+esc(r.alasan)+'</dd>':'')+'</dl>'+
-      '<div class="catatan">'+esc(PESAN[r.status]||'')+'</div>';
+      '<div class="catatan">'+esc(r.pesan||PESAN[r.status]||'')+'</div>';
     $('cHasil').style.display='block';
   }).catch(function(err){ $('cGalat').textContent=err.message; })
     .then(function(){ btn.disabled=false; btn.textContent='Cek status'; });
